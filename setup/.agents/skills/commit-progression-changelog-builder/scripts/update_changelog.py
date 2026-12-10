@@ -15,7 +15,7 @@ All notable commit-by-commit progressions for this project are documented in thi
 ---
 """
 
-DEFAULT_KEYLOG_DIR = Path("keylogger/Windows/logs")
+DEFAULT_KEYLOG_DIR = Path("setup/keylogger/Windows/logs")
 
 
 def run_git(args: list[str]) -> str | None:

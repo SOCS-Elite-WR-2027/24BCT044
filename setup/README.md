@@ -8,43 +8,56 @@ skill, a Windows keylogger, a changelog, and a ready-to-paste build prompt.
 | Folder | Purpose |
 |---|---|
 | `assets/` | Screenshots in `assets/screenshots/` for README, changelog and store listings. |
-| `setup/` | Template scaffolding: `CHANGELOG.md`, `README.md`, `.agents/` (commit agent), `keylogger/`. |
+| `setup/` | Template scaffolding: `.agents/` (commit agent), `keylogger/`, `AGENTS.md`, `COMMIT_COMMAND.md`, this README. |
 | `apk/` | Release APKs copied here after `flutter build apk --release`. Generated, never hand-edited. |
-| `SRC/` | The Flutter application. All `flutter` commands run from inside this folder. |
+| `Source-Code/` | The Flutter application. All `flutter` commands run from inside this folder. |
 
 ## Quick start (for a new project)
 
 1. Copy the four folders into the new repository.
 2. Open your AI chat, add/select an agent or model, then paste the block in `PROMPT.md`,
    filling in **app name**, **statement** and **outcome**.
-3. The agent scaffolds the Flutter app in `SRC/`, verifies analyze/test/build, copies the APK
+3. The agent scaffolds the Flutter app in `Source-Code/`, verifies analyze/test/build, copies the APK
    into `apk/`, activates the commit agent, and reports the keylogger status.
 
 ## The commit agent
 
-`.agents/skills/commit-progression-changelog-builder/` contains `SKILL.md` and
+`setup/.agents/skills/commit-progression-changelog-builder/` contains `SKILL.md` and
 `scripts/update_changelog.py`. Workflow per commit:
 
 1. You stage files and the agent asks for a commit message.
 2. Primary commit with your message.
-3. A progression entry (3–4 line Progression Summary + 3–4 line Keylogger Report) is prepended
+3. A progression entry (2-3 line Progression Summary + 2-3 line Keylogger Report) is prepended
    to `CHANGELOG.md` and committed separately as `docs(changelog): record progression for <hash>`.
 4. Both commits are pushed to `origin`.
 
-Agents only auto-discover skills in `.agents/`, `.claude/skills/`, `.cursor/rules/` and similar
-locations — **not** inside `setup/`. Two supported layouts:
+There is exactly **one** copy of the agent and keylogger, both inside `setup/`. Do not copy
+them to the repository root. OpenCode only auto-discovers `.agents/` at the root, so wire the
+nested skill up with a single `opencode.json` at the project root:
 
-- **Promote on install (recommended):** copy `setup/.agents` → `.agents/` and
-  `setup/keylogger` → `keylogger/` at the repository root. All default paths work, zero edits.
-- **Keep under `setup/`:** create `AGENTS.md` that points at
-  `setup/.agents/skills/commit-progression-changelog-builder/SKILL.md` and always pass
-  `--keylog-dir setup/keylogger/Windows/logs` to the helper script.
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": ["./setup/.agents/skills"],
+  "instructions": ["setup/AGENTS.md"],
+  "commands": {
+    "commit": {
+      "description": "Commit staged files with the progression CHANGELOG workflow and push to origin",
+      "template": "{file:setup/COMMIT_COMMAND.md}"
+    }
+  }
+}
+```
 
-Helper script:
+`/commit` is defined by that config and reads its prompt text from `setup/COMMIT_COMMAND.md`
+(skills alone never appear in the `/` menu).
+
+Helper script (run from the repository root):
 
 ```powershell
-python .agents/skills/commit-progression-changelog-builder/scripts/update_changelog.py `
+python setup/.agents/skills/commit-progression-changelog-builder/scripts/update_changelog.py `
   --changelog CHANGELOG.md --from-git `
+  --keylog-dir setup/keylogger/Windows/logs `
   --summary "<3-4 line summary>" `
   --keylog-comparison "<3-4 line keylogger report>" `
   --auto-commit --auto-push
@@ -52,7 +65,7 @@ python .agents/skills/commit-progression-changelog-builder/scripts/update_change
 
 ## The keylogger
 
-`keylogger/Windows/klog_main.cpp` is a low-level Windows keyboard hook. It is **source only** —
+`setup/keylogger/Windows/klog_main.cpp` is a low-level Windows keyboard hook. It is **source only** —
 there is no compiled binary in this template.
 
 ```powershell
@@ -68,5 +81,5 @@ records "No keylogger log recorded for this session" instead of inventing conten
 
 ## Root `.gitignore`
 
-`*.log` is ignored, so session logs stay local; `keylogger/Windows/logs/.gitkeep` keeps the
-directory in the repository. `android/local.properties` is machine-specific and ignored.
+`*.log` is ignored, so session logs stay local; `setup/keylogger/Windows/logs/.gitkeep` keeps
+the directory in the repository. `android/local.properties` is machine-specific and ignored.
