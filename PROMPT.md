@@ -15,27 +15,44 @@ Template: <TEMPLATE REPO URL, or the folder path on this machine>
 Working folder: Source-Code (the Flutter project lives and runs from here)
 
 STANDING RULES - apply to every step below:
-- COMMIT CHECKPOINT: after finishing a step, or after any change at all, list the changed files
-  and propose a message:
-      Commit these files?  Suggested: feat(ui): add dashboard screen
+- COMMIT CHECKPOINT: after finishing a step, print ONE block and stop:
+      Milestone : <what just finished>
+      Changed files:
+        M  Source-Code/lib/...
+        ?? assets/screenshots/NN-name.png
+      Ready to commit?  Suggested message: feat(ui): add dashboard screen
+      Commands on "yes": git add <files> -> git commit -m "<msg>" ->
+        git commit -m "docs(changelog): record progression for <hash>" -> git push
   Then wait for my reply. "yes" accepts the suggestion; any other text replaces it; "no" skips
-  this checkpoint. Never stage, commit or push without my reply.
+  this checkpoint. Never stage, commit or push without my reply. Do not print the file list
+  twice. If the working tree is clean, print "nothing to commit" and continue.
 - Every commit goes through the commit agent (skill commit-progression-changelog-builder):
   primary commit with my message, then a separate docs(changelog): record progression for <hash>
-  commit, then push to origin. That is 2 commits per checkpoint; do not skip the changelog commit.
-- SCREENSHOT (Chrome): the app runs as `flutter run -d chrome --web-port=8080`. Keep Chrome
-  focused and maximized, then capture and save to assets/screenshots/NN-short-name.png
-  (01, 02, 03 ... in order):
+  commit, then push. That is 2 commits per checkpoint; do not skip the changelog commit.
+  After the push, report only the two short hashes and the push result - not the full log.
+- SCREENSHOT - I take it, you never do. When a milestone is code-complete, print exactly:
 
-      Add-Type -AssemblyName System.Windows.Forms,System.Drawing
-      $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
-      $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
-      $g = [System.Drawing.Graphics]::FromImage($bmp)
-      $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
-      $bmp.Save("assets\screenshots\01-dashboard.png")
+      SCREENSHOT NEEDED -> assets/screenshots/NN-name.png
+      Window: the standalone app window, maximised, nothing else visible
+      Take it now, then reply "done".
 
-  Reference the file in that checkpoint's changelog entry. If the capture fails, write
-  "screenshot not captured" - never fabricate one or reuse an older image.
+  Then STOP and wait.
+
+  Rules:
+  - Do NOT run any screenshot script, do NOT loop over windows, do NOT take the capture
+    yourself, and do NOT read the image back.
+  - After my "done", verify only this: the file exists, was modified in the last 5 minutes,
+    and is larger than 10 KB. Report those three facts. That is the whole verification.
+  - If I say I could not capture it, write "screenshot not captured" in the changelog entry.
+    Never reuse an older image and never fabricate one.
+  - Reference the file in that checkpoint's changelog entry.
+- TOKEN DISCIPLINE: batch a milestone's file writes in one pass, run `flutter analyze` and
+  `flutter test` once per milestone, and paste only the last 5 lines of any long command output.
+  Restart the dev server at most once per milestone, with its log reduced to 3 lines.
+- Ask before overwriting any existing file. Show real command output. If a tool is missing,
+  say so plainly and continue with what is possible.
+- Never commit secrets or android/local.properties. Never force-push.
+  Never invent test results, screenshots or keylogger logs.
 - Ask before overwriting any existing file. Show real command output. If a tool is missing,
   say so plainly and continue with what is possible.
 - Never commit secrets or android/local.properties. Never force-push.
@@ -51,7 +68,7 @@ STEP 1 - Audit the template and take a baseline commit
        setup/AGENTS.md   setup/COMMIT_COMMAND.md   opencode.json
        setup/keylogger/Windows/logs/.gitkeep
   4. Check git: branch, remote origin, staged files, uncommitted changes.
-  5. If anything is missing or uncommitted, report it. Then ask: "Commit these files?"
+  5. If anything is missing or uncommitted, report it, then print one commit block.
   Do not change any file in this step. Audit and report only.
 
 STEP 2 - Implementation plan (show it before writing any code)
@@ -66,7 +83,7 @@ STEP 2 - Implementation plan (show it before writing any code)
      - Risks / open questions
   2. Print the plan in chat as a short table (milestone -> what it delivers).
   3. Wait for my approval. Do not write app code yet.
-  4. Ask: "Commit these files?" (IMPLEMENTATION_PLAN.md)
+  4. Print one commit block for IMPLEMENTATION_PLAN.md and wait.
 
 STEP 3 - File structure and first push
   1. In Source-Code/: if empty, run
@@ -75,20 +92,27 @@ STEP 3 - File structure and first push
   3. Print the resulting lib/ tree and confirm it matches IMPLEMENTATION_PLAN.md.
   4. Git: confirm the `origin` remote. If there is none, STOP and ask me for the URL -
      never invent one. Then first push of master.
-  5. Ask before pushing, and ask: "Commit these files?"
+  5. Ask before pushing, and print one commit block.
 
 STEP 4 - Build the app, milestone by milestone, with commits and screenshots
-  For each milestone M1 ... M6 from the plan:
+  Each milestone is split into two committed increments (for example M3a logic, M3b UI) so
+  every commit is a real, runnable change. For each increment:
     a. Implement it (Material 3, light + dark theme, bottom navigation, offline-first,
        no login unless the Statement needs one).
-    b. Run flutter analyze -> 0 errors, and flutter test -> passes. Paste real output.
-    c. Run the app and capture ONE real screenshot of the new working state into
-       assets/screenshots/NN-short-name.png (next number in order).
-    d. List what changed and ask: "Commit these files?" -> commit via the agent
-       (2 commits: change + changelog with the screenshot referenced).
-  Target: at least 20 commits in total by the end of Step 5, and 5-6 development screenshots.
-  Rules for the count: never pad with empty or no-op commits to reach 20. If the app genuinely
-  needs fewer, say so. If a milestone is too big for one commit, split it into two.
+    b. Run flutter analyze -> 0 errors, and flutter test -> passes. Paste only the last 5 lines.
+    c. Print the "SCREENSHOT NEEDED -> assets/screenshots/NN-short-name.png" line, name the
+       window, then STOP and wait for my "done". Verify only existence, age and size.
+    d. Print one commit block (see STANDING RULES) and wait for my reply.
+  Target: 30-40 commits by the end of Step 5, and 5-6 development screenshots.
+  Suggested checkpoints (2 commits each, 32 total):
+    1 plan | 2 scaffold | 3 M1 seed data | 4 M2 search + sort
+    5 M3a filter logic | 6 M3b filter UI
+    7 M4a fee + facility detail | 8 M4b contact actions
+    9 M5a compare table | 10 M5b cheapest highlight
+    11 M6a notes CRUD | 12 M6b persistence | 13 M6c settings
+    14 accessibility + dark-theme pass | 15 Source-Code/README.md | 16 release
+  Rules for the count: never pad with empty or no-op commits to reach a number. If the app
+  genuinely needs fewer, say so plainly. If an increment is still too big, split it again.
 
 STEP 5 - Release artifacts and final report
   1. flutter analyze and flutter test one last time (real output).
@@ -104,7 +128,7 @@ STEP 5 - Release artifacts and final report
                       "Desktop development with C++" workload; do not fake it
        NOT RUNNING -> start it with run.ps1, then check again
        RUNNING + LOGGING -> confirm the newest file in setup/keylogger/Windows/logs/ is growing
-  6. Ask: "Commit these files?" for the final state, then push.
+  6. Print one commit block for the final state, then push.
 
 FINAL REPORT - list for me:
   app name + package id, files created, commit count and hashes, screenshots saved,
@@ -127,6 +151,7 @@ FINAL REPORT - list for me:
 ```powershell
 cd Source-Code
 flutter run -d chrome --web-port=8080     # quick preview
+flutter run -d web-server --web-port=8080 # stable server for screenshots
 flutter run                                # on a connected Android device
 ```
 
@@ -134,27 +159,36 @@ The keylogger: `cd setup\keylogger\Windows` → `.\build.ps1` → `.\run.ps1` �
 It writes `logs\YYYY-MM-DD__HH-MM-SS.log`, which the commit agent reads into the
 **Keylogger Report** section of `CHANGELOG.md`.
 
-## Where the 20+ commits come from
+## Where the 30+ commits come from
 
-The workflow makes **2 commits per checkpoint** (change + `docs(changelog)`), so the plan has
-exactly 10 checkpoints:
+The workflow makes **2 commits per checkpoint** (change + `docs(changelog)`), and each milestone
+is split into two real increments instead of one, so the plan has 16 checkpoints:
 
 | Checkpoint | Commits |
 |---|---|
 | Step 1 — audit | 2 |
 | Step 2 — implementation plan | 2 |
 | Step 3 — structure + first push | 2 |
-| M1 … M6 (6 milestones) | 12 |
-| Step 5 — final | 2 |
-| **Total** | **20** |
+| M1 seed data · M2 search + sort | 4 |
+| M3a filter logic · M3b filter UI | 4 |
+| M4a fee detail · M4b contact actions | 4 |
+| M5a compare · M5b cheapest highlight | 4 |
+| M6a notes · M6b persistence · M6c settings | 6 |
+| Accessibility + dark-theme pass | 2 |
+| `Source-Code/README.md` | 2 |
+| Step 5 — release | 2 |
+| **Total** | **32** |
 
-Six milestones also produce the six development screenshots in `assets/screenshots/`.
+Add the two spare slots only if an increment genuinely overflows, which lands in the 30–40 band
+without a single no-op commit. The six development screenshots still live in
+`assets/screenshots/`.
 
 ## Notes
 
 - `Template:` is a placeholder on purpose — replace it with the repo URL or the local folder path
   on whichever machine you paste this.
-- Screenshots capture the **whole primary screen**, so keep only Chrome visible before capturing.
+- **You** take every screenshot; the agent names the file and window, then waits. It verifies the
+  PNG only by existence, age and size — it does not open it.
 - The `.apk` and `.aab` are built and reported but not committed unless you ask; a 50 MB+ binary
   in Git triggers GitHub's size warning.
 - The keylogger is Windows-only (`.ps1` + MSVC). On another OS the agent reports it as
