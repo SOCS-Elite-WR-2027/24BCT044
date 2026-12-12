@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [83d143e] - 2026-12-12 15:20:24 IST
+
+- **Progression**: `f4d9c74` --> `626f560` --> `83d143e`
+- **Old Commit Hash**: `f4d9c74` (changelog commit: `626f560`)
+- **New Commit Hash**: `83d143e`
+- **Timestamp (IST)**: `2026-12-12 15:20:24 IST`
+- **Commit Message**: `chore(release): add absentees list 1.0.0 apk`
+
+### Progression Summary
+- Added the release APK `apk/absentees-list-1.0.0.apk` (49.18 MB) built for `com.example.absentees_list` 1.0.0 with minSdk 24 and target 36.
+- Build required installing a user-local toolchain: Temurin JDK 17, Android cmdline-tools, platform-tools, platform 36, build-tools 36.0.0, NDK 28.2 and CMake 3.22.1.
+- The APK is debug-signed and not tested on a device (none attached); the web preview at localhost:8080 stayed live throughout.
+
+### Keylogger Report
+- New log `2026-12-12__15-00-38.log` (1.3 KB) starts at 15:00 and records prompts about packages, dependencies, creating the APK and `git add .`.
+- Those keystrokes match this release checkpoint and confirm the APK was staged deliberately rather than by accident.
+- No keystrokes were captured for the Gradle/NDK installs themselves; only the typed requests and staging commands appear.
+
+---
+
 ## [f4d9c74] - 2026-12-12 14:40:03 IST
 
 - **Progression**: `0fd2e08` --> `53f609e` --> `f4d9c74`
