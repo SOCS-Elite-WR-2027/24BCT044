@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0345c29] - 2026-12-12 14:13:31 IST
+
+- **Progression**: `6103669` --> `061f150` --> `0345c29`
+- **Old Commit Hash**: `6103669` (changelog commit: `061f150`)
+- **New Commit Hash**: `0345c29`
+- **Timestamp (IST)**: `2026-12-12 14:13:31 IST`
+- **Commit Message**: `docs(plan): add implementation plan for absentees list app`
+
+### Progression Summary
+- Added `IMPLEMENTATION_PLAN.md` (167 lines) covering goal, screens, offline data model, Material 3 theme and the `lib/` structure for the Absentees List app.
+- Split delivery into milestones M1-M6 (eight working increments), each with its screenshot, verification step and a 22-commit / 11-checkpoint budget.
+- Recorded the real risks: no Android SDK (APK/AAB will not build), MSVC keylogger not built, and the shared_preferences vs SQL trade-off.
+
+### Keylogger Report
+- Read newest log `2026-12-12__14-00-04.log` (96 B): Notepad, Chrome and VS Code activity from 14:00 to 14:12, no keystrokes for writing the plan itself.
+- It records the environment checks (`opencode --version`, `node`/`npm --version`) and pasting the app brief into the opencode session.
+- The trailing `git add .`, `/comm...` and `yes` keys line up with this checkpoint; check.ps1 still reports the keylogger NOT RUNNING.
+
+---
+
 ## [6103669] - 2026-12-12 13:50:32 IST
 
 - **Progression**: `4d3b5f8` --> `6103669`
