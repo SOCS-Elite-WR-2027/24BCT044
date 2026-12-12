@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0fd2e08] - 2026-12-12 14:30:24 IST
+
+- **Progression**: `0345c29` --> `9cc7907` --> `0fd2e08`
+- **Old Commit Hash**: `0345c29` (changelog commit: `9cc7907`)
+- **New Commit Hash**: `0fd2e08`
+- **Timestamp (IST)**: `2026-12-12 14:30:24 IST`
+- **Commit Message**: `feat(app): build absentees list attendance message generator`
+
+### Progression Summary
+- Built the Flutter Absentees List app: dashboard for date/year/type/hour selection, searchable 28-student roster, attendance marking, grouped absentee list, message preview and settings.
+- Added offline persistence (shared_preferences) with your 28 students seeded across FE/SE/TE/BE and demo absences, Material 3 light/dark themes, and tab deep links.
+- Verified with flutter analyze (0 errors/warnings) and 10 passing tests; screenshots 01-dashboard, 02-students, 03-absentees, 04-settings captured at localhost:8080. APK build blocked: no Android SDK.
+
+### Keylogger Report
+- Newest log `2026-12-12__14-00-04.log` still ends near 14:12 with the earlier Notepad/Chrome setup session; no keys were recorded while the app was written.
+- check.ps1 reports the keylogger NOT BUILT and NOT RUNNING, so compile, test and screenshot steps are absent from the log.
+- Commit actions therefore have no matching keystrokes; reported truthfully instead of inferring activity.
+
+---
+
 ## [0345c29] - 2026-12-12 14:13:31 IST
 
 - **Progression**: `6103669` --> `061f150` --> `0345c29`
