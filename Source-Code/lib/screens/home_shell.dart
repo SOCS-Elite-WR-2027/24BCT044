@@ -5,6 +5,7 @@ import '../screens/dashboard_screen.dart';
 import '../screens/settings_screen.dart';
 import '../screens/students_screen.dart';
 import '../state/app_scope.dart';
+import '../widgets/app_logo.dart';
 
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key, this.initialIndex = 0});
@@ -37,7 +38,13 @@ class _HomeShellState extends State<HomeShell> {
     final state = AppScope.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text(_titles[_index]),
+        title: Row(
+          children: [
+            const AppLogo(),
+            const SizedBox(width: 10),
+            Text(_titles[_index]),
+          ],
+        ),
         actions: [
           IconButton(
             tooltip: 'Toggle theme (${state.settings.themeMode})',
