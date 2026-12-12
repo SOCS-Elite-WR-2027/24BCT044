@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [f4d9c74] - 2026-12-12 14:40:03 IST
+
+- **Progression**: `0fd2e08` --> `53f609e` --> `f4d9c74`
+- **Old Commit Hash**: `0fd2e08` (changelog commit: `53f609e`)
+- **New Commit Hash**: `f4d9c74`
+- **Timestamp (IST)**: `2026-12-12 14:40:03 IST`
+- **Commit Message**: `feat(branding): add app logo to header, launcher and web icons`
+
+### Progression Summary
+- Added the supplied logo as `Source-Code/assets/images/logo.png` plus a reusable `AppLogo` widget shown in the app bar on every tab.
+- Regenerated Android launcher icons (mdpi-xxxhdpi), web icons (192/512/maskable) and favicon from the logo; set manifest theme colour to indigo.
+- Verified analyze (0 errors/warnings) and 10 passing tests; rebuilt web release and captured `assets/screenshots/05-branding.png`. Commit also includes the staged `assets/images.jpg` and two earlier screenshots.
+
+### Keylogger Report
+- Latest log `2026-12-12__14-00-04.log` grew to 4,825 B with activity through 14:38, so keylogging is now active.
+- It records the localhost:8080 search, the `?tab=` URL visits, the logo prompt, and the `git add .` / `yes` that staged these files.
+- This is the first commit with matching keylog evidence; earlier reports said NOT RUNNING.
+
+---
+
 ## [0fd2e08] - 2026-12-12 14:30:24 IST
 
 - **Progression**: `0345c29` --> `9cc7907` --> `0fd2e08`
